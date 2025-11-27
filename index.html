@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clash of Cakes🍰 We Clash.</title>
+    
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Link ke file CSS eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+    <body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+
+    <!-- Header -->
+    <header id="main-header" class="header-transparent fixed top-0 w-full z-50 px-6 py-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" onclick="showPage('home')" class="text-3xl font-bold tracking-wider" style="font-family: 'Space Grotesk', sans-serif; color: var(--accent);">ClashofCakes🍰</a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#" onclick="showPage('home')" class="hover:text-coral-400 transition-colors">Beranda</a>
+                <a href="#" onclick="showPage('products')" class="hover:text-coral-400 transition-colors">Kue & Cupcake</a>
+            </nav>
+            <div class="flex items-center space-x-6">
+                <a href="#" onclick="showPage('account')" class="hover:text-coral-400 transition-colors"><i class="fas fa-user-circle text-2xl"></i></a>
+                <a href="#" onclick="toggleCart()" class="hover:text-coral-400 transition-colors relative">
+                    <i class="fas fa-shopping-bag text-2xl"></i> Pesanan
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Slide-out Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <button onclick="toggleCart()" class="absolute top-4 right-4 text-2xl"><i class="fas fa-times"></i></button>
+        <h2>Daftar Pesanan Anda</h2>
+        <div id="cart-items-container">
+             <!-- Cart items will be injected here by JS -->
+        </div>
+        <div class="mt-6">
+            <h3 class="text-xl font-semibold">Total: <span id="cart-total">Rp 0</span></h3>
+            <button onclick="showPage('checkout'); toggleCart();" class="btn-accent w-full mt-4">Lanjut ke Konfirmasi</button>
+        </div>
+    </div>
+    
+    <!-- Quick View Modal -->
+    <div id="quick-view-modal" class="modal">
+        <div class="modal-content">
+            <button onclick="closeQuickView()" class="text-2xl mb-4"><i class="fas fa-times"></i></button>
+            <div id="quick-view-content" class="grid md:grid-cols-2 gap-8">
+                <!-- Content will be injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <main class="container mx-auto px-6 pt-24 pb-12 min-h-screen">
+        
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="text-center py-24">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">Clash of Cakes🍰<br><span style="color: var(--accent);">We Clash⚔️</span></h1>
+                <p class="text-xl md:text-2xl text-gray-500">Eat First🍰, Then Clash⚔️.</p>
+                <button onclick="showPage('products')" class="btn-accent mt-8">Lihat Semua Menu</button>
+            </section>
+            <section class="mt-20">
+                <!-- Banner Promosi Spesial -->
+                <div class="glass-card p-6 mb-12 text-center">
+                    <h3 class="text-2xl font-bold mb-2">Penawaran Spesial!</h3>
+                    <p class="text-lg">Cupcake Pelangi favorit semua orang!</p>
+                    <p class="text-2xl font-bold" style="color: var(--text-secondary);"><span style="text-decoration: line-through; color: var(--text-secondary);">Rp 35.000</span> <span style="color: var(--accent);">Rp 30.000</span></p>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Hemat Rp 5.000 untuk pembelian hari ini!</p>
+                </div>
+                <h2 class="text-4xl font-bold text-center mb-12">Menu Pilihan</h2>
+                <div id="featured-products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Featured products will be injected here by JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Products Listing Page -->
+        <div id="products" class="page">
+            <h1 class="text-4xl md:text-5xl font-bold mb-12">Semua Menu</h1>
+            <div class="flex flex-col lg:flex-row gap-12">
+                <aside class="w-full lg:w-1/4">
+                    <h3 class="font-bold mb-6 text-xl">Filter</h3>
+                    <div class="glass-card p-6">
+                        <div class="mb-6">
+                            <label for="category-filter" class="block text-sm font-medium mb-2">Kategori</label>
+                            <select id="category-filter" onchange="applyFilters()" class="w-full p-2">
+                                <option value="all">Semua Kategori</option>
+                                <option value="Kue Kering">Kue Kering</option>
+                                <option value="Cupcakes">Clashcakes</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label for="price-filter" class="block text-sm font-medium mb-2">Harga Maksimal</label>
+                            <input type="range" id="price-filter" min="0" max="120000" value="120000" oninput="applyFilters()" class="w-full">
+                            <span id="price-value" class="text-sm text-gray-400">Rp 120.000</span>
+                        </div>
+                    </div>
+                </aside>
+                <main class="w-full lg:w-3/4">
+                    <div id="all-products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- All products will be injected here by JS -->
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- Product Detail Page -->
+        <div id="product-detail" class="page">
+            <div id="product-detail-content" class="grid md:grid-cols-2 gap-8">
+                <!-- Product details will be injected here by JS -->
+            </div>
+        </div>
+
+        <!-- Checkout Page -->
+        <div id="checkout" class="page max-w-3xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-bold mb-12">Konfirmasi Pesanan</h1>
+            <form onsubmit="processCheckout(event)" class="glass-card p-8">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-semibold mb-6">Informasi Pengantaran</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" placeholder="Nama Lengkap" required class="p-3">
+                        <input type="email" placeholder="Email" required class="p-3">
+                        <input type="tel" placeholder="Nomor Telepon" required class="p-3">
+                        <input type="text" placeholder="Kota" required class="p-3">
+                        <input type="text" placeholder="Alamat Lengkap" required class="p-3 md:col-span-2">
+                    </div>
+                </div>
+                <div class="mb-8">
+                    <h2 class="text-2xl font-semibold mb-6">Pembayaran</h2>
+                    <div class="space-y-3">
+                        <label class="flex items-center"><input type="radio" name="payment" value="transfer" checked class="mr-3"> Transfer Bank</label>
+                        <label class="flex items-center"><input type="radio" name="payment" value="ewallet" class="mr-3"> E-Wallet</label>
+                        <label class="flex items-center"><input type="radio" name="payment" value="cod" class="mr-3"> Bayar di Tempat (COD)</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-accent w-full">Konfirmasi Pesanan</button>
+            </form>
+        </div>
+
+        <!-- Account Page -->
+        <div id="account" class="page max-w-2xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-bold mb-12">Akun Saya</h1>
+            <div id="account-logged-out" class="glass-card p-8">
+                <h2 class="text-2xl font-semibold mb-6">Masuk</h2>
+                <form onsubmit="handleLogin(event)">
+                    <input type="email" placeholder="Email" required class="p-3 w-full mb-4">
+                    <input type="password" placeholder="Password" required class="p-3 w-full mb-6">
+                    <button type="submit" class="btn-accent w-full">Masuk</button>
+                </form>
+                <p class="mt-4 text-center">Belum punya akun? <a href="#" class="text-coral-400 hover:underline">Daftar</a></p>
+            </div>
+            <div id="account-logged-in" class="glass-card p-8 hidden">
+                <h2 class="text-2xl font-semibold mb-6">Selamat datang, <span id="user-name">User</span>!</h2>
+                <div class="space-y-4">
+                    <a href="#" class="block hover:text-coral-400"><i class="fas fa-box mr-2"></i> Riwayat Pesanan</a>
+                    <a href="#" class="block hover:text-coral-400"><i class="fas fa-heart mr-2"></i> Wishlist</a>
+                    <button onclick="handleLogout()" class="mt-6 text-red-400">Keluar</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Order Confirmation Page -->
+        <div id="order-confirmation" class="page text-center">
+            <i class="fas fa-check-circle text-6xl mb-6" style="color: var(--accent);"></i>
+            <h1 class="text-4xl font-bold mb-4">Pesanan Anda Diterima!</h1>
+            <p class="text-xl text-gray-400">Terima kasih. Pesanan #<span id="order-number">12345</span> sedang diproses.</p>
+            <button onclick="showPage('home')" class="btn-accent mt-8">Lanjutkan Belanja</button>
+        </div>
+
+    </main>
+
+    <!-- Link ke file JavaScript eksternal -->
+    <script src="script.js" defer></script>
+</body>
+</html>

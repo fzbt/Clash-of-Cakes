@@ -1,0 +1,180 @@
+/* --- Cream & Chocolate Theme --- */
+:root {
+    --bg-primary: #fdfbf7;     /* Creamy off-white background */
+    --bg-secondary: #f5f0e1; /* Lighter cream for cards */
+    --text-primary: #4a3728;     /* Dark chocolate brown for text */
+    --text-secondary: #6b5b4b; /* Lighter chocolate for secondary text */
+    --accent: #c8a887;         /* Dusty rose/coral for highlights */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    cursor: none; /* Hide default cursor */
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Custom Cursor */
+.cursor {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--accent); /* Aksen warna dusty rose */
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease, background-color 0.2s ease;
+    transform: translate(-50%, -50%);
+}
+.cursor.hover {
+    transform: translate(-50%, -50%) scale(1.5);
+    background-color: rgba(200, 168, 135, 0.2);
+}
+
+/* Page Transitions */
+.page { 
+    display: none; 
+    opacity: 0; 
+    transition: opacity 0.5s ease-in-out; 
+}
+.page.active { 
+    display: block; 
+    opacity: 1; 
+}
+
+/* Glass-morphism Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+.glass-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(200, 168, 135, 0.2);
+}
+
+/* Product Card Image Zoom */
+.product-card-container {
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+}
+.product-card-container img {
+    transition: transform 0.5s ease;
+}
+.glass-card:hover .product-card-container img {
+    transform: scale(1.1);
+}
+
+/* Header */
+.header-transparent {
+    background-color: transparent;
+    transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+.header-solid {
+    background-color: rgba(253, 251, 247, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+/* Buttons */
+.btn-accent {
+    background-color: var(--accent);
+    color: var(--text-primary);
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+.btn-accent:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(200, 168, 135, 0.4);
+}
+
+/* Slide-out Cart */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 400px;
+    height: 100%;
+    background-color: var(--bg-secondary);
+    z-index: 100;
+    transition: right 0.4s ease;
+    padding: 2rem;
+    overflow-y: auto;
+}
+.cart-sidebar.open {
+    right: 0;
+}
+.cart-sidebar h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Quick View Modal */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 101;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+}
+.modal-content {
+    background-color: var(--bg-secondary);
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 800px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Form Inputs */
+input, select, textarea {
+    background-color: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-primary);
+    border-radius: 8px;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(200, 168, 135, 0.2);
+}
+
+/* Product Reviews Styles */
+.review-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--accent);
+}
+
+.review-item .review-user {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.review-item .review-comment {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.review-item .review-rating {
+    color: #fbbf24; /* Yellow for stars */
+    margin-bottom: 0.5rem;
+}
